@@ -1,0 +1,8 @@
+
+
+ATUALIZAÇÃO — CONSULTA NF-e | SEFAZ
+- Foi adicionada a opção "Consulta NF-e | SEFAZ" à página inicial.
+- O arquivo consulta-sefaz.html tenta exibir o portal oficial dentro da Central.
+- Se a SEFAZ bloquear a exibição incorporada, use o botão "Abrir portal oficial".
+- A consulta e o CAPTCHA continuam sendo executados pelo portal oficial.
+- Os arquivos do Criar Pedido WIS e as imagens em assets foram preservados.
