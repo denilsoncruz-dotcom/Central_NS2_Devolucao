@@ -1,16 +1,19 @@
 CENTRAL DE INDICADORES | NS2 CD EXTREMA
 
 Estrutura
-- index.html        Página inicial (dashboards, ferramentas e portais de fornecedores)
+- index.html        Página inicial (dashboards e ferramentas)
 - pedido-wis.html   Ferramenta Criar Pedido WIS (separa pedidos por ID MASTER e gera ZIP de CSV)
-- assets/style.css  Estilo compartilhado entre as páginas
-- assets/*.png      Logos dos fornecedores
+- assets/style.css  Estilo compartilhado
+- assets/menu.js    Menu lateral (abrir/fechar e busca)
+- assets/magalog.png, favicon.png   Logo e ícone da aba
+- assets/*.png      Logos dos fornecedores (guardados caso queira usá-los de novo)
 
-Como publicar no GitHub Pages
-1. Suba todo o conteúdo desta pasta na raiz de um repositório.
-2. Em Settings > Pages, escolha a branch principal e a pasta / (root).
-3. O site ficará disponível em https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
+Menu lateral
+- Os portais de fornecedores ficam no menu (botão de três traços no topo).
+- Para adicionar um fornecedor: copie uma linha <a class="nav-item"> da seção
+  "Portais de fornecedores" nos dois arquivos HTML (index.html e pedido-wis.html),
+  trocando nome, descrição, link e a cor da etiqueta (fill="#..."). A busca do menu encontra automaticamente.
 
-Como adicionar um novo fornecedor
-- Coloque o logo em assets/ e copie um bloco <a class="portal item"> em index.html,
-  trocando nome, descrição, link e imagem. A busca do topo passa a encontrá-lo automaticamente.
+Publicar no GitHub Pages
+1. Suba todo o conteúdo desta pasta na raiz do repositório.
+2. Settings > Pages > escolha a branch principal e a pasta / (root).
