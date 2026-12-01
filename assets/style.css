@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:3px solid #ffbf2f;outline-offset:2px;border-radius:6px}
@@ -60,7 +60,9 @@ svg.i{width:1.1em;height:1.1em;flex:0 0 auto;fill:none;stroke:currentColor;strok
 .nav-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-txt small{color:#8a93a0;font-size:12px;margin-left:8px;font-weight:400}
 .nav-ext{width:15px;height:15px;color:#9aa3b0;flex:0 0 15px}
-.tagdot{width:20px;height:20px;flex:0 0 20px}
+.nav-item .nav-logo{width:52px;height:34px;flex:0 0 52px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.nav-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.nav-item:has(.nav-logo){min-height:50px;gap:12px}
 .drawer-empty{display:none;padding:20px 14px;color:var(--muted);font-size:14px}
 .drawer-empty.show{display:block}
 body.lock{overflow:hidden}
@@ -105,8 +107,8 @@ body.lock{overflow:hidden}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* Rodapé */
-.footer{margin-top:56px;background:var(--navy);color:#b9c7dc}
-.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 0;align-items:center}
+.footer{margin-top:auto;background:var(--navy);color:#b9c7dc}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:18px 0;align-items:center}
 .footer .brand-mark{width:36px;height:36px;font-size:14px}
 .footer .brand-text strong{font-size:15px}
 .footer small{font-size:13px}
@@ -168,3 +170,5 @@ input[type=file]:focus-visible + label.btn{outline:3px solid #ffbf2f;outline-off
   .count{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+main.wrap{flex:1 0 auto;padding-bottom:56px}
