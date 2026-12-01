@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b33">
+<title>Consulta NF-e | Meu DANFE — Central NS2</title>
+<style>
+:root{--navy:#12233f;--blue:#286bd0;--ink:#1b2940;--muted:#687891;--line:#e5ebf3;--bg:#f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1440px;width:calc(100% - 36px);margin:auto}
+.head{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#5da2ff,#245db8);display:grid;place-items:center;color:#fff;font-weight:900}
+.brand b{font-size:13px;letter-spacing:.07em}.brand small{display:block;margin-top:4px;color:#71819a;font-size:10px;font-weight:800;letter-spacing:.14em}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800}
+.back{background:#edf3ff;color:var(--blue)}.external{background:#12233f;color:#fff}
+main{padding:22px 0 28px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:0 0 14px}
+h1{font-size:22px;margin:0 0 5px;letter-spacing:-.03em}.intro p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.frame-wrap{height:calc(100vh - 155px);min-height:580px;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 24px #172d4b0b}
+iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.note{margin:10px 2px 0;color:#8290a5;font-size:11px;line-height:1.5}
+@media(max-width:650px){.wrap{width:calc(100% - 22px)}.head{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.intro{align-items:start;flex-direction:column}.frame-wrap{height:calc(100vh - 190px);min-height:520px}.btn{padding:9px 11px;font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><div class="mark">NS2</div><div><b>NS2 CD EXTREMA</b><small>CENTRAL DE INDICADORES</small></div></div>
+  <nav class="actions">
+    <a class="btn back" href="index.html">← Voltar à Central</a>
+    <a class="btn external" href="https://meudanfe.com.br/" target="_blank" rel="noopener noreferrer">Abrir em nova aba ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Consulta NF-e | Meu DANFE</h1><p>Digite a chave de acesso no Meu DANFE para consultar a nota e gerar o DANFE em PDF.</p></div>
+  </div>
+  <section class="frame-wrap" aria-label="Meu DANFE incorporado">
+    <iframe src="https://meudanfe.com.br/" title="Meu DANFE" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+  </section>
+  <p class="note">Se o site não aparecer nesta janela, use “Abrir em nova aba”. A exibição incorporada depende das permissões de segurança do Meu DANFE.</p>
+</main>
+</body>
+</html>

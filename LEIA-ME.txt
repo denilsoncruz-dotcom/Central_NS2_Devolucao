@@ -4,3 +4,7 @@ ATUALIZAÇÃO — ACESSO DIRETO À CONSULTA NF-e | SEFAZ
 - Foi removida a página intermediária que tentava incorporar o portal da SEFAZ dentro da Central.
 - O portal oficial controla a consulta, o CAPTCHA e as regras de acesso.
 - Os dashboards, a ferramenta Criar Pedido WIS, os portais de fornecedores e as imagens em assets foram preservados.
+
+
+CONSULTA NF-e / MEU DANFE
+O atalho Consulta NF-e da página inicial abre meudanfe.html, que tenta exibir https://meudanfe.com.br/ dentro da Central NS2. Se o serviço bloquear a incorporação, use o botão 'Abrir em nova aba'.
