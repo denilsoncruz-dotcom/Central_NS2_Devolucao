@@ -8,3 +8,9 @@ ATUALIZAÇÃO — ACESSO DIRETO À CONSULTA NF-e | SEFAZ
 
 CONSULTA NF-e / MEU DANFE
 O atalho Consulta NF-e da página inicial abre meudanfe.html, que tenta exibir https://meudanfe.com.br/ dentro da Central NS2. Se o serviço bloquear a incorporação, use o botão 'Abrir em nova aba'.
+
+
+ATUALIZAÇÃO — ATALHO MEU DANFE
+- O atalho Meu DANFE na página inicial abre diretamente https://meudanfe.com.br/ em uma nova aba.
+- A imagem enviada pelo usuário foi adicionada como logo em assets/meu-danfe.png.
+- Os dashboards, a ferramenta Criar Pedido WIS e os portais de fornecedores foram preservados.
