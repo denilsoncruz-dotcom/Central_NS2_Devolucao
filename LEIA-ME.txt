@@ -6,13 +6,13 @@ Estrutura
 - assets/style.css  Estilo compartilhado
 - assets/menu.js    Menu lateral (abrir/fechar e busca)
 - assets/magalog.png, favicon.png   Logo e ícone da aba
-- assets/*.png      Logos dos fornecedores (guardados caso queira usá-los de novo)
+- assets/*.png      Logos dos fornecedores (usados no menu lateral)
 
 Menu lateral
 - Os portais de fornecedores ficam no menu (botão de três traços no topo).
 - Para adicionar um fornecedor: copie uma linha <a class="nav-item"> da seção
   "Portais de fornecedores" nos dois arquivos HTML (index.html e pedido-wis.html),
-  trocando nome, descrição, link e a cor da etiqueta (fill="#..."). A busca do menu encontra automaticamente.
+  trocando nome, descrição, link e logo (assets/NOME.png). A busca do menu encontra automaticamente.
 
 Publicar no GitHub Pages
 1. Suba todo o conteúdo desta pasta na raiz do repositório.
