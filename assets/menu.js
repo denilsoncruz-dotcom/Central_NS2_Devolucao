@@ -13,7 +13,7 @@
     scrim.classList.add('show');
     drawer.removeAttribute('inert');
     btn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('lock');
+    document.body.classList.add('lock', 'menu-open');
     setTimeout(function () { closeBtn.focus(); }, 60);
   }
   function close() {
@@ -21,7 +21,7 @@
     scrim.classList.remove('show');
     drawer.setAttribute('inert', '');
     btn.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('lock');
+    document.body.classList.remove('lock', 'menu-open');
     btn.focus();
   }
   btn.addEventListener('click', function () {
@@ -32,7 +32,7 @@
   scrim.addEventListener('click', close);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && drawer.classList.contains('open')) close();
-    if (e.key === 'Tab' && drawer.classList.contains('open')) {
+    if (e.key === 'Tab' && drawer.classList.contains('open') && window.matchMedia('(max-width:900px)').matches) {
       var f = drawer.querySelectorAll('a[href],button,input');
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }

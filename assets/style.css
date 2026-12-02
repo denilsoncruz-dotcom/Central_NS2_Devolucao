@@ -20,7 +20,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var
 a{color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:3px solid #ffbf2f;outline-offset:2px;border-radius:6px}
-.wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+.wrap{width:min(1280px,calc(100% - 48px));margin-left:24px;margin-right:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:1.1em;height:1.1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -58,14 +58,18 @@ svg.i{width:1.1em;height:1.1em;flex:0 0 auto;fill:none;stroke:currentColor;strok
 .nav-item.active .nav-ico{color:var(--blue)}
 .nav-item .nav-ico svg{width:20px;height:20px}
 .nav-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav-txt small{color:#8a93a0;font-size:12px;margin-left:8px;font-weight:400}
 .nav-ext{width:15px;height:15px;color:#9aa3b0;flex:0 0 15px}
 .nav-item .nav-logo{width:52px;height:34px;flex:0 0 52px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
 .nav-logo img{display:block;width:100%;height:100%;object-fit:contain}
 .nav-item:has(.nav-logo){min-height:50px;gap:12px}
 .drawer-empty{display:none;padding:20px 14px;color:var(--muted);font-size:14px}
 .drawer-empty.show{display:block}
-body.lock{overflow:hidden}
+body{transition:padding-left .25s ease}
+@media(min-width:901px){
+  body.menu-open{padding-left:350px}
+  .scrim{display:none}
+}
+@media(max-width:900px){body.lock{overflow:hidden}}
 
 /* Banner */
 .banner{margin:24px 0 8px;background:var(--blue);color:#fff;border-radius:16px;padding:34px 40px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
@@ -161,7 +165,7 @@ input[type=file]:focus-visible + label.btn{outline:3px solid #ffbf2f;outline-off
   .banner{padding:26px 22px}
 }
 @media(max-width:560px){
-  .wrap{width:calc(100% - 28px)}
+  .wrap{width:calc(100% - 28px);margin-left:14px}
   .tool-grid{grid-template-columns:1fr}
   .brand img{height:44px}
   .kpis{grid-template-columns:1fr}
