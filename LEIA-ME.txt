@@ -1,7 +1,7 @@
 CENTRAL DE INDICADORES | NS2 CD EXTREMA
 
 Estrutura
-- index.html        Página inicial (dashboards e ferramentas)
+- index.html        Página inicial (dashboards, ferramentas e planilhas de uso diário)
 - pedido-wis.html   Ferramenta Criar Pedido WIS (separa pedidos por ID MASTER e gera ZIP de CSV)
 - assets/style.css  Estilo compartilhado
 - assets/menu.js    Menu lateral (abrir/fechar e busca)
@@ -10,6 +10,7 @@ Estrutura
 
 Menu lateral
 - Os portais de fornecedores ficam no menu (botão de três traços no topo).
+- No computador o menu empurra o conteúdo para a direita; no celular ele abre por cima.
 - Para adicionar um fornecedor: copie uma linha <a class="nav-item"> da seção
   "Portais de fornecedores" nos dois arquivos HTML (index.html e pedido-wis.html),
   trocando nome, descrição, link e logo (assets/NOME.png). A busca do menu encontra automaticamente.
