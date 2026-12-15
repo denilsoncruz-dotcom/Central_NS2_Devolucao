@@ -1,0 +1,44 @@
+name: Atualizar status SEFAZ-MG
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sefaz-status
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ler status no Portal Nacional da NF-e
+        run: python scripts/sefaz_status.py --out data/sefaz-mg.json
+
+      - name: Salvar e publicar se houve mudança
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain data/sefaz-mg.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/sefaz-mg.json
+            git commit -m "Atualiza status SEFAZ-MG"
+            git push || (git pull --rebase && git push)
+            # Garante que o GitHub Pages republique o site com o novo arquivo
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          else
+            echo "Nada para salvar."
+          fi
