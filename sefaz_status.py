@@ -11,22 +11,34 @@ esperado, o script termina com erro e NÃO altera o arquivo de saída (o site pa
 """
 import argparse
 import datetime as dt
+import http.cookiejar
 import json
 import os
 import re
 import ssl
 import sys
 import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
 from html.parser import HTMLParser
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 UF = "MG"
 PORTAL = "https://www.nfe.fazenda.gov.br/portal/disponibilidade.aspx"
 TENTATIVAS = [
     (PORTAL, None),                                            # HTTPS normal
-    (PORTAL.replace("https://", "http://"), None),            # HTTP (o portal usa certificado ICP-Brasil)
-    (PORTAL, ssl._create_unverified_context()),               # HTTPS sem validar a cadeia (dado público)
+    (PORTAL, ssl._create_unverified_context()),               # HTTPS sem validar a cadeia (certificado ICP-Brasil; dado público)
+    (PORTAL.replace("https://", "http://"), None),            # HTTP
 ]
+if os.environ.get("SEFAZ_URL"):                                # só para testes locais
+    TENTATIVAS = [(os.environ["SEFAZ_URL"], None)]
+CABECALHOS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+    "Upgrade-Insecure-Requests": "1",
+}
 # Colunas da tabela "Visão Geral de Disponibilidade dos Serviços" que têm indicador colorido.
 # Chave = texto do cabeçalho sem acentos, só letras (o "4" da versão do serviço é descartado).
 SERVICOS = {
@@ -151,21 +163,46 @@ def geral(servicos):
     return "verde"
 
 
+class SemRedirecionamento(urllib.request.HTTPRedirectHandler):
+    """Impede o redirecionamento automático para que possamos seguir (e registrar) cada salto."""
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def _decodificar(bruto):
+    try:
+        return bruto.decode("utf-8")
+    except UnicodeDecodeError:
+        return bruto.decode("cp1252", errors="replace")
+
+
 def baixar():
     erros = []
     for url, ctx in TENTATIVAS:
+        jar = http.cookiejar.CookieJar()
+        handlers = [urllib.request.HTTPCookieProcessor(jar), SemRedirecionamento()]
+        if ctx is not None:
+            handlers.append(urllib.request.HTTPSHandler(context=ctx))
+        opener = urllib.request.build_opener(*handlers)
+        atual, saltos = url, []
         try:
-            req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; StatusSefazMG/1.0)",
-                                        "Accept-Language": "pt-BR,pt;q=0.9"})
-            bruto = urlopen(req, timeout=30, context=ctx).read()
-            print("Leitura feita via", url, "(sem validar certificado)" if ctx else "", file=sys.stderr)
-            try:
-                return bruto.decode("utf-8")
-            except UnicodeDecodeError:
-                return bruto.decode("cp1252", errors="replace")
+            for _ in range(8):
+                try:
+                    resp = opener.open(Request(atual, headers=CABECALHOS), timeout=30)
+                except urllib.error.HTTPError as e:
+                    if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                        destino = urllib.parse.urljoin(atual, e.headers["Location"])
+                        saltos.append("%d %s -> %s [cookies: %s]" % (e.code, atual, destino, ",".join(c.name for c in jar) or "nenhum"))
+                        atual = destino
+                        continue
+                    raise
+                bruto = resp.read()
+                print("Leitura feita via %s%s" % (atual, " (sem validar certificado)" if ctx else ""), file=sys.stderr)
+                return _decodificar(bruto)
+            raise RuntimeError("redirecionamentos demais")
         except Exception as e:  # noqa: BLE001
-            erros.append("%s -> %s" % (url, e))
-    raise RuntimeError("Não foi possível acessar o portal: " + " | ".join(erros))
+            erros.append("%s -> %s%s" % (url, e, (" | saltos: " + " ; ".join(saltos)) if saltos else ""))
+    raise RuntimeError("Não foi possível acessar o portal:\n  " + "\n  ".join(erros))
 
 
 def main():
