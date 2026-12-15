@@ -1,0 +1,6 @@
+Bibliotecas de terceiros usadas pela ferramenta Impressão de NF-e (copiadas sem alteração):
+
+- PDF.js (pdfjs-dist 6.2.108, build "legacy") - Apache License 2.0 - https://github.com/mozilla/pdf.js
+  Usada para ler o texto dos PDFs e identificar o número da NF-e.
+- pdf-lib 1.17.1 - MIT License - https://github.com/Hopding/pdf-lib
+  Usada para juntar os PDFs em um único documento.

@@ -1,36 +1,9 @@
 CENTRAL DE INDICADORES | NS2 CD EXTREMA
 
-ESTRUTURA
-- index.html            Página inicial (dashboards, ferramentas e planilhas de uso diário)
-- pedido-wis.html       Ferramenta Criar Pedido WIS
-- imprimir-nfe.html     Ferramenta Impressão de NF-e (junta várias notas em um único PDF)
-- status-sefaz.html     Status da SEFAZ-MG (indicador verde / amarelo / vermelho)
-- assets/               Estilo, scripts, logos e bibliotecas (assets/vendor)
-- data/sefaz-mg.json    Última leitura do status da SEFAZ-MG (atualizado sozinho pelo GitHub)
-- scripts/sefaz_status.py   Leitor do Portal Nacional da NF-e (roda no GitHub Actions)
-- .github/workflows/sefaz-status.yml   Agendamento: lê o portal a cada 5 minutos
+Todos os arquivos ficam juntos, sem pastas. Para publicar:
+1. No GitHub: Add file > Upload files.
+2. Selecione TODOS os arquivos desta pasta (Ctrl + A) e arraste para a página.
+3. Clique em Commit changes.
 
-PUBLICAR NO GITHUB PAGES
-1. Suba o conteúdo desta pasta na raiz do repositório.
-   ATENÇÃO: a pasta ".github" começa com ponto e pode ficar de fora no upload pelo navegador.
-   Se isso acontecer: no GitHub clique em Add file > Create new file, digite no nome
-   ".github/workflows/sefaz-status.yml" e cole o conteúdo do arquivo de mesmo nome deste pacote.
-2. Settings > Pages > branch principal, pasta / (root).
-
-STATUS DA SEFAZ-MG (primeira vez)
-1. Abra a aba Actions do repositório e, se pedir, habilite os workflows.
-2. Clique em "Atualizar status SEFAZ-MG" > Run workflow (execução manual).
-3. Abra a execução e confira se terminou com sucesso. Em 1 a 2 minutos o site passa a mostrar o status.
-   Se a execução falhar, abra o log: a mensagem diz se o portal não respondeu ou mudou de formato.
-- Regra do indicador: verde = todos disponíveis; amarelo = algum amarelo e nenhum vermelho; vermelho = algum vermelho.
-- Se a última leitura tiver mais de 45 minutos, o site mostra "Sem leitura recente" (nunca mostra verde por engano).
-- Fonte: Portal Nacional da NF-e (nfe.fazenda.gov.br), documento NF-e, linha MG.
-
-IMPRESSÃO DE NF-e
-- Funciona no navegador, com o site publicado (GitHub Pages) ou em um servidor local.
-  Não abre com duplo clique no arquivo (o navegador bloqueia scripts nesse modo).
-- Os PDFs não saem do computador. Só lê DANFE com texto selecionável (não escaneado).
-
-MENU LATERAL
-- Para adicionar fornecedor: copie uma linha <a class="nav-item"> da seção "Portais de fornecedores"
-  em todos os arquivos HTML, trocando nome, link e logo (assets/NOME.png).
+Status da SEFAZ-MG (opcional): a página status-sefaz.html só mostra dados depois de criar o
+agendamento no GitHub. Passo a passo enviado na conversa.
