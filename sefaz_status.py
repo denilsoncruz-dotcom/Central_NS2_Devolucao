@@ -34,10 +34,8 @@ TENTATIVAS = [
 if os.environ.get("SEFAZ_URL"):                                # só para testes locais
     TENTATIVAS = [(os.environ["SEFAZ_URL"], None)]
 CABECALHOS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
-    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (compatible; StatusSefazMG/1.0)",
+    "Accept-Language": "pt-BR,pt;q=0.9",
 }
 # Colunas da tabela "Visão Geral de Disponibilidade dos Serviços" que têm indicador colorido.
 # Chave = texto do cabeçalho sem acentos, só letras (o "4" da versão do serviço é descartado).
@@ -188,7 +186,7 @@ def baixar():
         try:
             for _ in range(8):
                 try:
-                    resp = opener.open(Request(atual, headers=CABECALHOS), timeout=30)
+                    resp = opener.open(Request(atual, headers=CABECALHOS), timeout=20)
                 except urllib.error.HTTPError as e:
                     if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
                         destino = urllib.parse.urljoin(atual, e.headers["Location"])
@@ -209,9 +207,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="sefaz-mg.json")
     ap.add_argument("--html", help="usar um HTML salvo em vez de baixar (teste)")
+    ap.add_argument("--salvar-html", help="salvar neste arquivo a página baixada do portal (para diagnóstico)")
     a = ap.parse_args()
 
     html = open(a.html, encoding="utf-8").read() if a.html else baixar()
+    if a.salvar_html:
+        with open(a.salvar_html, "w", encoding="utf-8") as f:
+            f.write(html)
+        print("Página do portal salva em", a.salvar_html, file=sys.stderr)
     servicos, ultima = interpretar(html)
     agora = dt.datetime.now(dt.timezone.utc)
     novo = {
