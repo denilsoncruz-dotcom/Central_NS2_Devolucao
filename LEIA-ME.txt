@@ -6,10 +6,10 @@ Todos os arquivos ficam juntos, sem pastas. Para publicar:
 3. Clique em Commit changes.
 
 SEMÁFORO DA SEFAZ-MG
-O semáforo aparece na coluna da direita da página inicial (e o indicador pequeno no topo de todas as páginas).
+O semáforo aparece na coluna da direita da página inicial.
 Ele lê o arquivo status.json do projeto do semáforo (o que é atualizado a cada 15 min pelo GitHub Actions).
-Antes de usar, abra o arquivo sefaz.js e troque a linha STATUS_URL pelo endereço do seu status.json, por exemplo:
-  var STATUS_URL = 'https://meu-usuario.github.io/sefaz-mg/status.json';
+O endereço do status.json está na linha STATUS_URL do arquivo sefaz.js (https://denilsoncruz-dotcom.github.io/teste.sefaz/status.json).
+Se o projeto do semáforo mudar de endereço, é só trocar essa linha.
 
 Arquivos do SEFAZ antigo que devem ser APAGADOS do repositório da Central (o upload não apaga sozinho):
   status-sefaz.html, sefaz-mg.json, sefaz_status.py

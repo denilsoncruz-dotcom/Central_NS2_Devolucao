@@ -1,7 +1,6 @@
 (function () {
-  // >>> ENDEREÇO DO SEU status.json (GitHub Pages do projeto do semáforo) <<<
-  // Exemplo: 'https://meu-usuario.github.io/sefaz-mg/status.json'
-  var STATUS_URL = 'https://SEU-USUARIO.github.io/SEU-REPOSITORIO/status.json';
+  // >>> ENDEREÇO DO status.json (GitHub Pages do projeto do semáforo) <<<
+  var STATUS_URL = 'https://denilsoncruz-dotcom.github.io/teste.sefaz/status.json';
 
   var STALE_MS = 60 * 60 * 1000;   // leitura mais antiga que isso = "sem leitura recente" (o robô roda a cada 15 min)
   var REFRESH_MS = 2 * 60 * 1000;  // reconsulta o arquivo a cada 2 min com a página aberta
