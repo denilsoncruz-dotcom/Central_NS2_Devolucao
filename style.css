@@ -226,7 +226,7 @@ table.nf .nfcell{font-weight:700;white-space:nowrap}
 @media(max-width:760px){.kpis-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.step-hint{margin-left:0}}
 
-/* Status SEFAZ-MG */
+/* Status SEFAZ-MG: chip do topo */
 .sefaz-chip{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;background:#f0f3f7;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:background .15s}
 .sefaz-chip:hover{background:#e4e9f0}
 .sefaz-chip .chip-name{font-weight:700;color:var(--navy)}
@@ -234,23 +234,61 @@ table.nf .nfcell{font-weight:700;white-space:nowrap}
 [data-state=verde] .dot{background:var(--green)}
 [data-state=amarelo] .dot{background:#f5a800}
 [data-state=vermelho] .dot{background:var(--red)}
-.sefaz-hero{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:26px 30px;border-radius:16px;border:1px solid var(--line);border-left:8px solid #9aa3b0;background:#fff}
-.sefaz-hero[data-state=verde]{border-left-color:var(--green);background:#f4fbf7}
-.sefaz-hero[data-state=amarelo]{border-left-color:#f5a800;background:#fff9ea}
-.sefaz-hero[data-state=vermelho]{border-left-color:var(--red);background:#fff3f2}
-.hero-dot{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#9aa3b0;flex:0 0 68px}
-.hero-dot svg{width:36px;height:36px}
-[data-state=verde] .hero-dot{background:var(--green)}
-[data-state=amarelo] .hero-dot{background:#f5a800;color:#3d2a00}
-[data-state=vermelho] .hero-dot{background:var(--red)}
-.hero-text{flex:1 1 320px;min-width:0}
-.hero-text h2{margin:0 0 4px;font-size:26px;line-height:1.2;color:var(--navy)}
-.hero-text p{margin:0;color:var(--ink)}
-.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;color:var(--muted);font-size:13px;text-align:right}
-.panel-title{margin:0 0 14px;font-size:18px;color:var(--navy)}
-.panel + .panel,.sefaz-hero + .panel{margin-top:20px}
-.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.rules li{display:flex;align-items:flex-start;gap:12px;font-size:15px}
-.rules .dot{margin-top:5px}
-.rules b{color:var(--navy)}
-@media(max-width:560px){.sefaz-chip .chip-state{display:none}.hero-side{align-items:flex-start;text-align:left}.sefaz-hero{padding:20px}}
+@media(max-width:560px){.sefaz-chip .chip-state{display:none}}
+
+/* Página inicial em duas colunas: conteúdo + coluna lateral com o semáforo */
+.layout{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1280px) minmax(300px,520px);gap:24px;align-items:start;margin:0 24px;padding-bottom:56px}
+.layout-main{min-width:0}
+.side{position:sticky;top:100px;margin-top:24px}
+@media(max-width:1239px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;order:-1;margin-top:24px}
+  .layout-main .banner{margin-top:0}
+  .sefaz-legend,.sefaz-link{display:none}
+  .sefaz-card{padding:22px 24px}
+  .lights{margin:16px 0 14px}
+}
+@media(max-width:1699px){
+  body.menu-open .layout{grid-template-columns:minmax(0,1fr)}
+  body.menu-open .side{position:static;order:-1;margin-top:24px}
+  body.menu-open .layout-main .banner{margin-top:0}
+  body.menu-open .sefaz-legend,body.menu-open .sefaz-link{display:none}
+  body.menu-open .sefaz-card{padding:22px 24px}
+  body.menu-open .lights{margin:16px 0 14px}
+}
+@media(max-width:560px){.layout{margin:0 14px}}
+
+/* Semáforo SEFAZ-MG */
+.sefaz-card{background:#1f2937;color:#f9fafb;border-radius:16px;padding:32px 36px;text-align:center;box-shadow:0 8px 28px rgba(12,36,71,.16)}
+.sefaz-card h2{margin:0;font-size:clamp(26px,2.2vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.lights{display:flex;gap:18px;justify-content:center;margin:24px 0 20px}
+.light{width:52px;height:52px;border-radius:50%;opacity:.18;transition:opacity .2s,box-shadow .2s}
+.l-vermelho{background:#ef4444;color:#ef4444}
+.l-amarelo{background:#f59e0b;color:#f59e0b}
+.l-verde{background:#22c55e;color:#22c55e}
+.sefaz-card[data-state=verde] .l-verde,
+.sefaz-card[data-state=amarelo] .l-amarelo,
+.sefaz-card[data-state=vermelho] .l-vermelho{opacity:1;box-shadow:0 0 24px currentColor}
+.sefaz-status{margin:0;font-size:20px;font-weight:700}
+.sefaz-card[data-state=verde] .sefaz-status{color:#4ade80}
+.sefaz-card[data-state=amarelo] .sefaz-status{color:#fbbf24}
+.sefaz-card[data-state=vermelho] .sefaz-status{color:#f87171}
+.sefaz-card[data-state=nd] .sefaz-status{color:#cbd5e1}
+.sefaz-meta{margin:6px 0 0;font-size:14px;color:#cbd5e1;min-height:1.5em;white-space:pre-line}
+.sefaz-legend{list-style:none;margin:24px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:4px;text-align:left}
+.sefaz-legend li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;font-size:14px;color:#cbd5e1}
+.sefaz-legend b{color:#f9fafb}
+.lg{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.lg-verde .lg{background:#22c55e}
+.lg-amarelo .lg{background:#f59e0b}
+.lg-vermelho .lg{background:#ef4444}
+.sefaz-card[data-state=verde] .lg-verde,
+.sefaz-card[data-state=amarelo] .lg-amarelo,
+.sefaz-card[data-state=vermelho] .lg-vermelho{background:rgba(255,255,255,.09)}
+.sefaz-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:13px;color:#93c5fd;text-decoration:none}
+.sefaz-link:hover{text-decoration:underline}
+@media(max-width:560px){.sefaz-card{padding:24px 20px}.light{width:44px;height:44px}}
+
+/* Versão compacta (coluna única): vem por último para vencer as regras base do cartão */
+@media(max-width:1239px){.sefaz-legend,.sefaz-link{display:none}}
+@media(max-width:1699px){body.menu-open .sefaz-legend,body.menu-open .sefaz-link{display:none}}

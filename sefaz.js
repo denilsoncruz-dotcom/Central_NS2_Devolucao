@@ -1,96 +1,75 @@
 (function () {
-  var URL_JSON = 'sefaz-mg.json';
-  var STALE_MS = 45 * 60 * 1000;      // leitura mais velha que isso = "sem leitura recente"
-  var REFRESH_MS = 2 * 60 * 1000;
-  var NOMES = { verde: 'Disponível', amarelo: 'Instabilidade', vermelho: 'Indisponível' };
-  var chip = document.getElementById('sefazChip');
-  var hero = document.getElementById('sefazHero');
+  // >>> ENDEREÇO DO SEU status.json (GitHub Pages do projeto do semáforo) <<<
+  // Exemplo: 'https://meu-usuario.github.io/sefaz-mg/status.json'
+  var STATUS_URL = 'https://SEU-USUARIO.github.io/SEU-REPOSITORIO/status.json';
 
-  var ICONS = {
-    verde: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-    amarelo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg>',
-    vermelho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-    nd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>'
+  var STALE_MS = 60 * 60 * 1000;   // leitura mais antiga que isso = "sem leitura recente" (o robô roda a cada 15 min)
+  var REFRESH_MS = 2 * 60 * 1000;  // reconsulta o arquivo a cada 2 min com a página aberta
+
+  var chip = document.getElementById('sefazChip');
+  var card = document.getElementById('sefaz');
+  var lights = document.getElementById('sefazLights');
+  var statusEl = document.getElementById('sefazStatus');
+  var metaEl = document.getElementById('sefazMeta');
+
+  var NOMES = {
+    verde: { chip: 'Operando', titulo: 'Operando normalmente' },
+    amarelo: { chip: 'Instabilidade', titulo: 'Instabilidade' },
+    vermelho: { chip: 'Indisponível', titulo: 'Indisponível' },
+    nd: { chip: 'Sem leitura', titulo: 'Sem leitura' }
   };
 
-  // Regra do indicador geral: vermelho se algum vermelho; senão amarelo se algum amarelo; senão verde.
-  function geral(servicos) {
-    var amarelo = false;
-    for (var i = 0; i < servicos.length; i++) {
-      if (servicos[i].status === 'vermelho') return 'vermelho';
-      if (servicos[i].status === 'amarelo') amarelo = true;
-    }
-    return amarelo ? 'amarelo' : 'verde';
-  }
-
   function quando(iso) {
-    var d = new Date(iso), min = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
-    var hora = d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return null;
+    var ms = Date.now() - d.getTime(), min = Math.max(0, Math.round(ms / 60000));
+    var hora = d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     var rel = min < 1 ? 'agora há pouco' : (min < 60 ? 'há ' + min + ' min' : 'há ' + Math.floor(min / 60) + ' h');
-    return { hora: hora, rel: rel, min: min };
+    return { hora: hora, rel: rel, ms: ms };
   }
 
-  function estado(data) {
-    if (!data || !data.atualizado_em || !data.servicos || !data.servicos.length) {
-      return { state: 'nd', chip: 'Sem leitura', title: 'Sem leitura disponível', detail: 'Aguardando a primeira leitura automática do portal.' };
+  function estado(d) {
+    if (/SEU-USUARIO|SEU-REPOSITORIO/.test(STATUS_URL)) {
+      return { state: 'nd', titulo: 'Sem leitura', meta: 'Falta informar o endereço do status.json no arquivo sefaz.js.' };
     }
-    var q = quando(data.atualizado_em);
-    if (Date.now() - new Date(data.atualizado_em).getTime() > STALE_MS) {
-      return { state: 'nd', chip: 'Sem leitura recente', title: 'Sem leitura recente',
-        detail: 'A última leitura foi ' + q.rel + ' (' + q.hora + '). Consulte o Portal Nacional da NF-e.', data: data, q: q };
+    if (!d || ['verde', 'amarelo', 'vermelho'].indexOf(d.semaforo) < 0) {
+      return { state: 'nd', titulo: 'Sem leitura', meta: 'Não foi possível ler o status agora. Consulte o Portal Nacional da NF-e.' };
     }
-    var g = geral(data.servicos);
-    var afetados = data.servicos.filter(function (s) { return s.status !== 'verde'; }).map(function (s) { return s.nome; });
-    var t = {
-      verde: ['Operando', 'Todos os serviços disponíveis', 'Todos os serviços de NF-e da SEFAZ-MG estão respondendo normalmente.'],
-      amarelo: ['Instabilidade', 'Instabilidade em pelo menos um serviço', 'Em atenção: ' + afetados.join(', ') + '.'],
-      vermelho: ['Indisponível', 'Pelo menos um serviço indisponível', 'Fora do ar ou em atenção: ' + afetados.join(', ') + '.']
-    }[g];
-    return { state: g, chip: t[0], title: t[1], detail: t[2], data: data, q: q };
+    var q = d.atualizado_em ? quando(d.atualizado_em) : null;
+    if (!q || q.ms > STALE_MS) {
+      return { state: 'nd', titulo: 'Sem leitura recente',
+        meta: q ? 'Última leitura: ' + q.hora + ' (' + q.rel + '). Consulte o Portal Nacional da NF-e.' : 'Consulte o Portal Nacional da NF-e.' };
+    }
+    var tempo = d.tempo_medio && String(d.tempo_medio).trim() ? d.tempo_medio : '-';
+    return { state: d.semaforo, titulo: NOMES[d.semaforo].titulo,
+      meta: 'Tempo médio: ' + tempo + '\nAtualizado em ' + q.hora + ' (' + q.rel + ')' };
   }
 
   function render(e) {
+    var nome = NOMES[e.state];
     if (chip) {
       chip.setAttribute('data-state', e.state);
-      chip.querySelector('.chip-state').textContent = e.chip;
-      chip.setAttribute('aria-label', 'Status da SEFAZ-MG: ' + e.title);
-      chip.title = e.title + (e.q ? ' (atualizado ' + e.q.rel + ')' : '');
+      chip.querySelector('.chip-state').textContent = nome.chip;
+      chip.setAttribute('aria-label', 'Status da SEFAZ-MG: ' + e.titulo);
+      chip.title = e.titulo;
     }
-    if (!hero) return;
-    hero.setAttribute('data-state', e.state);
-    document.getElementById('heroIcon').innerHTML = ICONS[e.state];
-    document.getElementById('heroTitle').textContent = e.title;
-    document.getElementById('heroDetail').textContent = e.detail;
-    document.getElementById('heroTime').textContent = e.q ? 'Atualizado em ' + e.q.hora + ' (' + e.q.rel + ')' : '';
-    var body = document.getElementById('svcBody'), note = document.getElementById('srcNote');
-    body.textContent = '';
-    var lista = (e.data && e.data.servicos) || [];
-    lista.forEach(function (s) {
-      var tr = document.createElement('tr'), td1 = document.createElement('td'), td2 = document.createElement('td'), b = document.createElement('span');
-      td1.textContent = s.nome; td1.className = 'nfcell';
-      b.className = 'badge ' + (s.status === 'verde' ? 'ok' : s.status === 'amarelo' ? 'warn' : 'miss');
-      b.textContent = NOMES[s.status] || s.status;
-      td2.appendChild(b); tr.append(td1, td2); body.appendChild(tr);
-    });
-    if (!lista.length) { var tr0 = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 2; td.textContent = 'Nenhuma leitura disponível ainda.'; tr0.appendChild(td); body.appendChild(tr0); }
-    var d = e.data;
-    note.textContent = d ? 'Fonte: ' + d.fonte + (d.portal_ultima_verificacao ? ' (última verificação do portal: ' + d.portal_ultima_verificacao + ')' : '') + '.' : '';
+    if (card) {
+      card.setAttribute('data-state', e.state);
+      if (lights) lights.setAttribute('aria-label', 'Semáforo: ' + e.titulo);
+      statusEl.textContent = e.titulo;
+      metaEl.textContent = e.meta;
+    }
   }
 
   function carregar() {
-    var btn = document.getElementById('refresh');
-    if (btn) btn.disabled = true;
-    return fetch(URL_JSON + '?t=' + Date.now(), { cache: 'no-store' })
+    if (/SEU-USUARIO|SEU-REPOSITORIO/.test(STATUS_URL)) { render(estado(null)); return; }
+    var sep = STATUS_URL.indexOf('?') < 0 ? '?' : '&';
+    fetch(STATUS_URL + sep + 't=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { render(estado(d)); })
-      .catch(function () {
-        render({ state: 'nd', chip: 'Sem leitura', title: 'Não foi possível carregar o status', detail: 'Tente atualizar em instantes ou consulte o Portal Nacional da NF-e.' });
-      })
-      .then(function () { if (btn) btn.disabled = false; });
+      .catch(function () { render(estado(null)); });
   }
 
-  var btn = document.getElementById('refresh');
-  if (btn) btn.addEventListener('click', carregar);
   carregar();
   setInterval(carregar, REFRESH_MS);
 })();

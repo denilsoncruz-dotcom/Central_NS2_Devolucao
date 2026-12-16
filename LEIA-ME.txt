@@ -5,5 +5,12 @@ Todos os arquivos ficam juntos, sem pastas. Para publicar:
 2. Selecione TODOS os arquivos desta pasta (Ctrl + A) e arraste para a página.
 3. Clique em Commit changes.
 
-Status da SEFAZ-MG (opcional): a página status-sefaz.html só mostra dados depois de criar o
-agendamento no GitHub. Passo a passo enviado na conversa.
+SEMÁFORO DA SEFAZ-MG
+O semáforo aparece na coluna da direita da página inicial (e o indicador pequeno no topo de todas as páginas).
+Ele lê o arquivo status.json do projeto do semáforo (o que é atualizado a cada 15 min pelo GitHub Actions).
+Antes de usar, abra o arquivo sefaz.js e troque a linha STATUS_URL pelo endereço do seu status.json, por exemplo:
+  var STATUS_URL = 'https://meu-usuario.github.io/sefaz-mg/status.json';
+
+Arquivos do SEFAZ antigo que devem ser APAGADOS do repositório da Central (o upload não apaga sozinho):
+  status-sefaz.html, sefaz-mg.json, sefaz_status.py
+Se existir um agendamento (workflow) antigo na pasta .github/workflows da Central chamando sefaz_status.py, apague também.
