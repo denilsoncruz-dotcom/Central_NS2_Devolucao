@@ -3,8 +3,44 @@
   "documento": "NF-e",
   "fonte": "Portal Nacional da NF-e",
   "fonte_url": "https://www.nfe.fazenda.gov.br/portal/disponibilidade.aspx",
-  "atualizado_em": null,
-  "portal_ultima_verificacao": null,
-  "geral": "indisponivel",
-  "servicos": []
+  "atualizado_em": "2026-12-16T06:08:00Z",
+  "portal_ultima_verificacao": "16/12/2026 03:07:33",
+  "geral": "verde",
+  "servicos": [
+    {
+      "id": "autorizacao",
+      "nome": "Autorização",
+      "status": "verde"
+    },
+    {
+      "id": "retorno-autorizacao",
+      "nome": "Retorno Autorização",
+      "status": "verde"
+    },
+    {
+      "id": "inutilizacao",
+      "nome": "Inutilização",
+      "status": "verde"
+    },
+    {
+      "id": "consulta-protocolo",
+      "nome": "Consulta Protocolo",
+      "status": "verde"
+    },
+    {
+      "id": "status-servico",
+      "nome": "Status Serviço",
+      "status": "verde"
+    },
+    {
+      "id": "consulta-cadastro",
+      "nome": "Consulta Cadastro",
+      "status": "verde"
+    },
+    {
+      "id": "recepcao-evento",
+      "nome": "Recepção Evento",
+      "status": "verde"
+    }
+  ]
 }
