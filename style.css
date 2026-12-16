@@ -97,7 +97,7 @@ body{transition:padding-left .25s ease}
 .tool-icon{width:52px;height:52px;border-radius:50%;background:var(--blue-50);color:var(--blue);display:grid;place-items:center}
 .tool-icon svg{width:26px;height:26px}
 .tool-icon img{width:34px;height:34px;object-fit:contain;border-radius:4px}
-.tag{font-size:12px;font-weight:500;color:#111;background:#e5e7eb;border-radius:999px;padding:3px 10px}
+.tag{font-size:12px;font-weight:500;color:#111;background:none;padding:3px 0}
 .tool h3{margin:4px 0 0;font-size:17px;font-weight:700;color:var(--navy)}
 .tool p{margin:0;color:var(--muted);font-size:14px;flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
@@ -292,3 +292,7 @@ table.nf .nfcell{font-weight:700;white-space:nowrap}
 /* Versão compacta (coluna única): vem por último para vencer as regras base do cartão */
 @media(max-width:1239px){.sefaz-legend,.sefaz-link{display:none}}
 @media(max-width:1699px){body.menu-open .sefaz-legend,body.menu-open .sefaz-link{display:none}}
+
+/* Botões dos cards da página inicial: cinza com letras pretas */
+.tool .btn-blue{background:#e5e7eb;color:#111}
+.tool .btn-blue:hover{background:#d5d9df}
